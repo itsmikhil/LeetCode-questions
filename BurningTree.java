@@ -1,15 +1,5 @@
-/* Structure of binary tree node
-class Node {
-    int data;
-    Node left;
-    Node right;
-
-    Node(int data) {
-        this.data = data;
-        left = right = null;
-    }
-}*/
-
+// parentMap bana lo to store parents
+// fir normal bfs se traversal
 class Solution {
     static void preorder(Node root,HashMap<Node,Node> parentMap,Node parent){
         if(root==null){

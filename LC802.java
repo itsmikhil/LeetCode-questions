@@ -72,3 +72,57 @@ class Solution {
         return list;
     }
 }
+
+class Solution {
+
+    // Kahn's algorithm can be used for both topological sort and cycle detection.
+
+    // For topo sort, we store the processed nodes in an answer list.
+    // For cycle detection, if processed nodes < total nodes, cycle exists.
+
+    // Nodes involved in a cycle never get indegree 0,
+    // so they remain unprocessed.
+    // Nodes depending on a cycle also remain unprocessed.
+
+    // Why reverse Edges
+    // Reverse the edges because we want to start from terminal nodes.
+    // In the original graph, terminal nodes have outdegree 0.
+    // After reversing, they have indegree 0.
+    // Now we can apply normal Kahn's algorithm.
+    // Process terminal nodes first and gradually find their predecessors.
+    // Nodes that remain unprocessed are unsafe (cycle or lead to cycle).
+    // o(v+e)
+    public List<Integer> eventualSafeNodes(int[][] graph) {
+        List<Integer> ans=new ArrayList<>();
+        int indegree[]=new int[graph.length];
+        ArrayList<ArrayList<Integer>> adj=new ArrayList<>();
+        for(int i=0;i<graph.length;i++){
+            adj.add(new ArrayList<>());
+        }
+        for(int i=0;i<graph.length;i++){
+            for(int neigh:graph[i]){
+                adj.get(neigh).add(i);
+                indegree[i]++;
+            }
+        }
+        Queue<Integer> q=new LinkedList<>();
+        for(int i=0;i<indegree.length;i++){
+            if(indegree[i]==0){
+                q.add(i);
+            }
+        }
+        while(!q.isEmpty()){
+            int temp=q.poll();
+            ans.add(temp);
+            for(int neigh:adj.get(temp)){
+                indegree[neigh]--;
+                if(indegree[neigh]==0){
+                    q.add(neigh);
+                }
+            }
+
+        }
+        Collections.sort(ans);
+        return ans;
+    }
+}
